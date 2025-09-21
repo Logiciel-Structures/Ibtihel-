@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyeux Anniversaire Binômyy Ibtihel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            overflow: hidden;
+            height: 100vh;
+            background: linear-gradient(to bottom, #0a0a2a, #1a1a40, #2c2c4c);
+            font-family: 'Arial', sans-serif;
+            color: white;
+            perspective: 1000px;
+            cursor: grab;
+            user-select: none;
+        }
+        
+        body:active {
+            cursor: grabbing;
+        }
+        
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+        
+        /* Planète Zahra */
+        .planet {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ff9a9e, #e84393, #6c5ce7);
+            box-shadow: 0 0 60px rgba(236, 112, 99, 0.7),
+                        0 0 100px rgba(236, 112, 99, 0.4),
+                        inset 10px 0 25px rgba(255, 255, 255, 0.5);
+            animation: rotate 30s infinite linear;
+        }
+        
+        .planet::after {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 25%;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 15px white;
+        }
+        
+        /* Message d'anniversaire */
+        .message {
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 10px rgba(255, 105, 180, 0.8),
+                         0 0 20px rgba(255, 105, 180, 0.6);
+            color: #ff69b4;
+            z-index: 10;
+            animation: pulse 2s infinite alternate;
+        }
+        
+        /* Cœurs */
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            color: #ff69b4;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+            opacity: 0;
+            z-index: 5;
+            animation: fall linear infinite;
+        }
+        
+        /* Étoiles */
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+        
+        /* Phrases flottantes */
+        .phrase {
+            position: absolute;
+            font-size: 1.2rem;
+            color: #a29bfe;
+            text-shadow: 0 0 5px rgba(162, 155, 254, 0.7);
+            opacity: 0;
+            animation: float linear infinite;
+        }
+        
+        /* Animations */
+        @keyframes rotate {
+            from { transform: translateX(-50%) rotate(0deg); }
+            to { transform: translateX(-50%) rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            from { transform: translateX(-50%) scale(1); }
+            to { transform: translateX(-50%) scale(1.05); }
+        }
+        
+        @keyframes fall {
+            to {
+                top: 100vh;
+                opacity: 1;
+            }
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes float {
+            to {
+                top: -100px;
+                opacity: 1;
+            }
+        }
+        
+        /* Instructions pour le zoom */
+        .instructions {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            font-size: 0.9rem;
+            color: #dfe6e9;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="planet"></div>
+        <div class="message">Joyeux Anniversaire<br>Binômyy Ibtihel</div>
+        
+        <!-- Les cœurs, étoiles et phrases seront générés par JavaScript -->
+        
+        <div class="instructions">Utilisez Ctrl+ molette de la souris pour zoomer</div>
+    </div>
+
+    <script>
+        // Fonction pour créer des cœurs
+        function createHearts() {
+            const container = document.querySelector('.container');
+            const heartSymbols = ['❤️', '💖', '💗', '💓', '💞', '💕'];
+            
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                
+                // Position aléatoire
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                
+                // Animation avec durée et délai aléatoires
+                const duration = Math.random() * 5 + 5;
+                const delay = Math.random() * 5;
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(heart);
+            }
+        }
+        
+        // Fonction pour créer des étoiles
+        function createStars() {
+            const container = document.querySelector('.container');
+            
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Position et taille aléatoires
+                const size = Math.random() * 3;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                
+                // Animation avec durée et délai aléatoires
+                const duration = Math.random() * 5 + 3;
+                const delay = Math.random() * 5;
+                star.style.animationDuration = `${duration}s`;
+                star.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(star);
+            }
+        }
+        
+        // Fonction pour créer des phrases flottantes
+        function createPhrases() {
+            const container = document.querySelector('.container');
+            const phrases = [
+                "Bon anniversaire!",
+                "Que tous tes souhaits se réalisent!",
+                "Plein de bonheur!",
+                "Bonne fête!",
+                "Profite de ta journée!",
+                "Tous mes vœux de bonheur!",
+                "Une année remplie de joie!",
+                "Tu mérites le meilleur!",
+                "Passe une merveilleuse journée!",
+                "Gros bisous!",
+                "Thinking of you!",
+                "Je t'aime!",
+                "Meilleur anniversaire!",
+                "Sois heureuse!",
+                "Toujours là pour toi!"
+            ];
+            
+            for (let i = 0; i < 30; i++) {
+                const phrase = document.createElement('div');
+                phrase.className = 'phrase';
+                phrase.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+                
+                // Position aléatoire
+                phrase.style.left = Math.random() * 100 + 'vw';
+                phrase.style.top = (Math.random() * 100 + 100) + 'vh';
+                
+                // Animation avec durée et délai aléatoires
+                const duration = Math.random() * 10 + 10;
+                const delay = Math.random() * 5;
+                phrase.style.animationDuration = `${duration}s`;
+                phrase.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(phrase);
+            }
+        }
+        
+        // Initialisation
+        window.onload = function() {
+            createHearts();
+            createStars();
+            createPhrases();
+            
+            // Effet de parallaxe au mouvement de la souris
+            document.addEventListener('mousemove', function(e) {
+                const x = (window.innerWidth / 2 - e.clientX) / 25;
+                const y = (window.innerHeight / 2 - e.clientY) / 25;
+                
+                document.querySelector('.planet').style.transform = `translateX(-50%) translateY(${y}px) rotate(${x}deg)`;
+                document.querySelector('.message').style.transform = `translateX(-50%) translateX(${x}px) translateY(${y}px)`;
+            });
+        };
+    </script>
+</body>
+</html>
